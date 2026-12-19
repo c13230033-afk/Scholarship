@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Info beasiswa</title>
+<meta name="theme-color" content="#1b2a6b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beasiswa">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1838);--ink:light-dark(#141d45,#eef0fa);--mute:light-dark(#5b6386,#a9b0d3);
+--band:light-dark(#1b2a6b,#0a1230);--bandink:#ffffff;--card:light-dark(#f3f5fc,#17224a);--line:light-dark(#d9ddef,#2a376a);
+--acc:#e63946;--ok:light-dark(#1d6b46,#6fd3a1);--warn:light-dark(#9a5a00,#ffbf5e);--soft:light-dark(#e6e9f7,#22305f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink);padding:28px 0 30px;
+ background-image:repeating-linear-gradient(135deg,var(--acc) 0 14px,#fff 14px 28px,#1b2a6b 28px 42px,#fff 42px 56px);background-size:100% 8px;background-repeat:no-repeat;background-position:bottom}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header p{margin:6px 0 18px;color:#c9cff0;max-width:62ch}
+form#add{display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:44px}
+header input,header textarea{background:#fff;color:#141d45;border-color:#fff}
+#url{flex:1 1 320px}
+textarea{width:100%;resize:vertical;min-height:90px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header details summary{cursor:pointer;color:#c9cff0;font-size:14px;min-height:32px}
+.pdf{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:#fff;font-weight:500;font-size:15px}
+.pdf input{position:absolute;opacity:0;width:1px;height:1px}
+.pdf span{border:1.5px dashed #c9cff0;border-radius:10px;padding:10px 14px}
+.pdf:focus-within span{outline:3px solid var(--acc);outline-offset:2px}
+.pdf.has span{border-style:solid;background:#ffffff1f}
+#msg{min-height:22px;font-size:14px;color:#ffd6d9;margin-top:4px}
+#msg.ok{color:#bff0d5}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:20px 0 6px}
+#q{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 13px;border-radius:99px;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sum{color:var(--mute);font-size:14px;padding:4px 0 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:21px;font-weight:700}
+.org{color:var(--mute);font-size:14px;margin-top:3px}
+.badge{flex:none;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.b-buka{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.b-segera{background:var(--acc);color:#fff}
+.b-belum{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.b-tutup{background:var(--soft);color:var(--mute)}
+.b-na{background:var(--soft);color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;border:1.5px dashed var(--ink);border-radius:6px;padding:2px 8px;font-weight:500}
+.tag.j{border-style:solid;border-color:var(--line);color:var(--mute)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dates div,.money{background:var(--bg);border-radius:10px;padding:8px 11px}
+.lab{font-size:13px;color:var(--mute)}
+.val{font-weight:600}
+.cd{font-family:Archivo,sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--acc)}
+.cd small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.money .val.no{color:var(--mute)}
+.ielts{border:2px solid var(--acc);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.ielts .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ielts .ttl{font-family:Archivo,sans-serif;font-weight:800;color:var(--acc);font-size:15px}
+.ielts .umum{font-weight:600}
+.ielts ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ielts li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:8px;padding:6px 6px 6px 10px}
+.ielts .sc{flex:none;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;color:var(--acc);min-width:2.2em}
+.ielts li{flex-wrap:wrap}.ielts .kn{flex:1 1 150px;font-weight:600;line-height:1.3}
+.ielts .kn small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ielts li button{min-height:38px;padding:0 10px;font-size:13px}
+.ielts .add{margin-top:8px;min-height:40px;font-size:14px;border-style:dashed;background:transparent}
+.card details{border-top:1px solid var(--line);padding-top:8px}
+.card summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.card h4{margin:10px 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:2px 0}
+.src a{font-size:14px;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.acts button{font-size:14px}
+.del-yes{background:var(--acc);color:#fff;border-color:var(--acc)}
+.low{font-size:13px;color:var(--warn)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute);border:2px dashed var(--line);border-radius:16px}
+.empty h2{color:var(--ink);font-size:24px;margin-bottom:8px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+dialog{border:0;border-radius:16px;padding:0;width:min(680px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0a1230aa}
+dialog form{padding:20px;display:grid;gap:10px;max-height:86vh;overflow:auto}
+dialog label{display:grid;gap:4px;font-size:14px;font-weight:600}
+dialog .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+dialog textarea{min-height:80px}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools button{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.tools button.pri{background:var(--acc);border-color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+#dlgB textarea{min-height:140px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Info beasiswa</h1>
+  <p>Catat beasiswa incaranmu: deadline, stipend, syarat, dan skor IELTS per kampus. Tersimpan di HP ini, bisa dipakai offline.</p>
+  <div class="tools">
+   <button class="pri" id="new" type="button">+ Tambah beasiswa</button>
+   <button id="bk" type="button">Backup / pulihkan</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="bar">
+  <input id="q" type="search" placeholder="Cari nama, negara, bidang…" aria-label="Cari">
+  <select id="neg" aria-label="Negara"><option value="">Semua negara</option></select>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="sum" id="sum"></div>
+ <section id="list" aria-live="polite"></section>
+</main>
+
+<dialog id="dlg">
+ <form id="ef" method="dialog">
+  <h2 id="etitle">Edit beasiswa</h2>
+  <label>Nama beasiswa<input id="e_nama" required></label>
+  <label>Penyelenggara<input id="e_penyelenggara"></label>
+  <div class="g2">
+   <label>Negara <span class="hint">pisahkan dengan koma</span><input id="e_negara"></label>
+   <label>Jenjang <span class="hint">misal: S2, S3</span><input id="e_jenjang"></label>
+  </div>
+  <div class="g2">
+   <label>Tanggal buka<input id="e_buka" type="date"></label>
+   <label>Tanggal tutup<input id="e_tutup" type="date"></label>
+  </div>
+  <label>Catatan periode <span class="hint">misal: biasanya buka tiap Februari</span><input id="e_periode"></label>
+  <div class="g2">
+   <label>Ada stipend?<select id="e_ada"><option value="">Belum diketahui</option><option value="ya">Ada</option><option value="tidak">Tidak ada</option></select></label>
+   <label>Besar stipend<input id="e_jumlah" placeholder="misal: ¥117.000 per bulan"></label>
+  </div>
+  <label>Syarat IELTS beasiswa <span class="hint">misal: 6.5, tiap band min. 6.0</span><input id="e_ielts"></label>
+  <label>Bidang studi<input id="e_bidang"></label>
+  <label>Yang ditanggung <span class="hint">satu per baris</span><textarea id="e_cakupan"></textarea></label>
+  <label>Syarat <span class="hint">satu per baris</span><textarea id="e_syarat"></textarea></label>
+  <label>Dokumen <span class="hint">satu per baris</span><textarea id="e_dokumen"></textarea></label>
+  <label>Cara daftar<textarea id="e_cara"></textarea></label>
+  <label>Catatan<textarea id="e_catatan"></textarea></label>
+  <label>Link<input id="e_link" type="url" placeholder="https://…"></label>
+  <div class="row"><button class="pri" value="save">Simpan</button><button value="cancel" formnovalidate>Batal</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgI">
+ <form method="dialog">
+  <h2>Skor IELTS kampus</h2>
+  <label>Nama kampus<input id="i_kampus" placeholder="misal: University of Melbourne"></label>
+  <div class="g2">
+   <label>Overall<input id="i_overall" inputmode="decimal" placeholder="6.5"></label>
+   <label>Minimum tiap band<input id="i_band" inputmode="decimal" placeholder="6.0"></label>
+  </div>
+  <label>Catatan <span class="hint">misal: jurusan, writing min. 7.0</span><input id="i_catatan"></label>
+  <div class="row"><button class="pri" value="save">Simpan</button><button value="cancel" formnovalidate>Batal</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgB">
+ <form method="dialog">
+  <h2>Backup &amp; pulihkan</h2>
+  <p class="hint" style="font-size:14px;margin:0">Data hanya tersimpan di browser HP ini. Simpan backup sesekali, terutama sebelum ganti HP atau hapus data browser.</p>
+  <div class="row"><button type="button" id="bdl">Unduh file backup</button><button type="button" id="bcp">Salin data</button></div>
+  <label>Pulihkan dari file backup<input id="bfile" type="file" accept=".json,application/json"></label>
+  <label>Atau tempel data (misal dari aplikasi versi Claude)<textarea id="bpaste" placeholder='[{"nama":"…"}]'></textarea></label>
+  <div class="row"><button type="button" class="pri" id="bimp">Gabungkan data</button><button value="cancel">Tutup</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v.filter(x=>x!=null&&String(x).trim()).map(String):(v?[String(v)]:[]);
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'';
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fd=s=>{const d=pd(s);return d?`${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}`:'Belum diketahui'};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const days=s=>{const d=pd(s);return d?Math.round((d-today())/864e5):null};
+const KEY='beasiswa.v1';
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch{toast('Gagal menyimpan di HP ini.')}}
+try{navigator.storage?.persist?.()}catch{}
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)}
+
+function status(b){
+ const t=days(b.tutup),o=days(b.buka);
+ if(t!=null&&t<0)return{k:'tutup',l:'Sudah tutup'};
+ if(o!=null&&o>0)return{k:'belum',l:`Buka ${o} hari lagi`};
+ if(t!=null&&t<=14)return{k:'segera',l:t===0?'Tutup hari ini':`Tutup ${t} hari lagi`};
+ if(t!=null)return{k:'buka',l:'Sedang buka'};
+ if(o!=null)return{k:'buka',l:'Sudah buka'};
+ return{k:'na',l:'Tanggal belum jelas'};
+}
+const FIL=[['all','Semua'],['buka','Sedang buka'],['segera','Segera tutup'],['belum','Belum buka'],['tutup','Sudah tutup'],['stipend','Ada stipend']];
+let filt='all',delArm=null,editId=null,ieFor=null;
+$('chips').innerHTML=FIL.map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+const rank=b=>({segera:0,buka:1,belum:2,na:3,tutup:4})[status(b).k];
+function sortKey(b){const s=status(b).k;if(s==='belum')return days(b.buka);const t=days(b.tutup);return t==null?9e9:(s==='tutup'?-t:t)}
+
+function render(){
+ const q=$('q').value.trim().toLowerCase(),n=$('neg').value;
+ const negs=[...new Set(items.flatMap(b=>arr(b.negara)))].sort();
+ $('neg').innerHTML='<option value="">Semua negara</option>'+negs.map(x=>`<option${x===n?' selected':''}>${esc(x)}</option>`).join('');
+ const v=items.filter(b=>{
+  const s=status(b).k;
+  if(filt==='stipend'&&!(b.stipend&&b.stipend.ada===true))return false;
+  if(!['all','stipend'].includes(filt)&&s!==filt)return false;
+  if(n&&!arr(b.negara).includes(n))return false;
+  if(q&&!JSON.stringify(b).toLowerCase().includes(q))return false;
+  return true}).sort((a,b)=>rank(a)-rank(b)||sortKey(a)-sortKey(b));
+ const c=k=>items.filter(b=>status(b).k===k).length;
+ $('sum').textContent=items.length?`${items.length} beasiswa · ${c('buka')+c('segera')} sedang buka · ${c('segera')} tutup dalam 14 hari · ${c('belum')} belum buka`:'';
+ if(!items.length){$('list').innerHTML=`<div class="empty"><h2>Belum ada beasiswa</h2>Klik "+ Tambah beasiswa" untuk mencatat yang pertama, atau pulihkan dari backup.</div>`;return}
+ if(!v.length){$('list').innerHTML=`<div class="empty">Tidak ada yang cocok dengan filter.</div>`;return}
+ $('list').innerHTML=v.map(card).join('');
+}
+const list=(t,a)=>{a=arr(a);return a.length?`<h4>${t}</h4><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''};
+function ieltsBox(b){
+ const k=Array.isArray(b.ielts_kampus)?b.ielts_kampus:[];
+ return `<div class="ielts"><div class="hd"><span class="ttl">Skor IELTS</span>${b.ielts_umum?`<span class="umum">Syarat beasiswa: ${esc(b.ielts_umum)}</span>`:`<span class="lab">Syarat beasiswa belum diisi</span>`}</div>
+ ${k.length?`<ul>${k.map((x,i)=>`<li><span class="sc">${esc(x.overall||'–')}</span><span class="kn">${esc(x.kampus)}${x.band||x.catatan?`<small>${esc([x.band?'Tiap band min. '+x.band:'',x.catatan||''].filter(Boolean).join(' · '))}</small>`:''}</span><button type="button" data-a="ie" data-i="${i}">Edit</button><button type="button" data-a="ix" data-i="${i}" class="${delArm===b.id+'#'+i?'del-yes':''}">${delArm===b.id+'#'+i?'Yakin?':'Hapus'}</button></li>`).join('')}</ul>`:''}
+ <button type="button" class="add" data-a="ia">+ Tambah kampus &amp; skor IELTS</button></div>`;
+}
+function card(b){
+ const s=status(b),t=days(b.tutup),st=b.stipend||{},link=safeUrl(b.link);
+ const cd=s.k==='tutup'||t==null?'':`<div class="cd">${t}<small> hari lagi tutup</small></div>`;
+ const money=st.ada===true?`<span class="val">${esc(st.jumlah||'Ada, besarnya belum dicatat')}</span>`:st.ada===false?`<span class="val no">Tidak ada stipend</span>`:`<span class="val no">Belum diketahui</span>`;
+ const det=[b.bidang?`<h4>Bidang studi</h4><div>${esc(b.bidang)}</div>`:'',list('Yang ditanggung',b.cakupan),list('Syarat',b.syarat),list('Dokumen',b.dokumen),
+  b.cara_daftar?`<h4>Cara daftar</h4><div>${esc(b.cara_daftar)}</div>`:'',b.catatan?`<h4>Catatan</h4><div>${esc(b.catatan)}</div>`:''].join('');
+ return `<article class="card" data-id="${esc(b.id)}">
+ <div class="top"><div><h3>${esc(b.nama||'Tanpa nama')}</h3>${b.penyelenggara?`<div class="org">${esc(b.penyelenggara)}</div>`:''}</div><span class="badge b-${s.k}">${esc(s.l)}</span></div>
+ <div class="tags">${arr(b.negara).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${arr(b.jenjang).map(x=>`<span class="tag j">${esc(x)}</span>`).join('')}</div>
+ ${cd}
+ <div class="dates"><div><div class="lab">Buka</div><div class="val">${esc(fd(b.buka))}</div></div><div><div class="lab">Tutup</div><div class="val">${esc(fd(b.tutup))}</div></div></div>
+ ${b.periode_catatan?`<div class="lab">${esc(b.periode_catatan)}</div>`:''}
+ <div class="money"><div class="lab">Stipend</div>${money}</div>
+ ${ieltsBox(b)}
+ ${det?`<details><summary>Syarat &amp; detail</summary>${det}</details>`:''}
+ <div class="acts">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Buka link</a>`:''}
+  <button type="button" data-a="edit">Edit</button>
+  <button type="button" data-a="del" class="${delArm===b.id?'del-yes':''}">${delArm===b.id?'Yakin hapus?':'Hapus'}</button></div>
+ </article>`;
+}
+function save(b){const i=items.findIndex(x=>x.id===b.id);if(i>=0)items[i]=b;else items.push(b);persist();render()}
+const newId=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function arm(key){delArm=key;render();setTimeout(()=>{if(delArm===key){delArm=null;render()}},4000)}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+$('q').addEventListener('input',render);$('neg').addEventListener('change',render);
+
+$('list').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-a]');if(!btn)return;
+ const id=btn.closest('.card').dataset.id,b=items.find(x=>x.id===id);if(!b)return;
+ const a=btn.dataset.a;
+ if(a==='del'){if(delArm!==id)return arm(id);delArm=null;items=items.filter(x=>x.id!==id);persist();render();toast('Beasiswa dihapus.')}
+ else if(a==='edit')openEdit(b);
+ else if(a==='ia'||a==='ie')openIelts(b,a==='ie'?+btn.dataset.i:-1);
+ else if(a==='ix'){const i=+btn.dataset.i,key=id+'#'+i;if(delArm!==key)return arm(key);delArm=null;const k=[...(b.ielts_kampus||[])];k.splice(i,1);save({...b,ielts_kampus:k})}
+});
+
+function openEdit(b){
+ editId=b?b.id:null;b=b||{};$('etitle').textContent=editId?'Edit beasiswa':'Tambah beasiswa';
+ $('e_nama').value=b.nama||'';$('e_penyelenggara').value=b.penyelenggara||'';$('e_negara').value=arr(b.negara).join(', ');$('e_jenjang').value=arr(b.jenjang).join(', ');
+ $('e_buka').value=b.buka||'';$('e_tutup').value=b.tutup||'';$('e_periode').value=b.periode_catatan||'';
+ $('e_ada').value=b.stipend?.ada===true?'ya':b.stipend?.ada===false?'tidak':'';$('e_jumlah').value=b.stipend?.jumlah||'';
+ $('e_ielts').value=b.ielts_umum||'';$('e_bidang').value=b.bidang||'';$('e_cakupan').value=arr(b.cakupan).join('\n');$('e_syarat').value=arr(b.syarat).join('\n');$('e_dokumen').value=arr(b.dokumen).join('\n');
+ $('e_cara').value=b.cara_daftar||'';$('e_catatan').value=b.catatan||'';$('e_link').value=b.link||'';
+ $('dlg').returnValue='';$('dlg').showModal();
+}
+$('new').addEventListener('click',()=>openEdit(null));
+$('dlg').addEventListener('close',()=>{
+ if($('dlg').returnValue!=='save')return;
+ const old=editId?items.find(x=>x.id===editId):null;
+ const sp=s=>s.split(',').map(x=>x.trim()).filter(Boolean),ln=s=>s.split('\n').map(x=>x.trim()).filter(Boolean),ad=$('e_ada').value;
+ save({...(old||{id:newId(),dibuat:Date.now()}),nama:$('e_nama').value.trim()||'Tanpa nama',penyelenggara:$('e_penyelenggara').value.trim()||null,negara:sp($('e_negara').value),jenjang:sp($('e_jenjang').value),
+  buka:$('e_buka').value||null,tutup:$('e_tutup').value||null,periode_catatan:$('e_periode').value.trim()||null,
+  stipend:{ada:ad==='ya'?true:ad==='tidak'?false:null,jumlah:$('e_jumlah').value.trim()||null},ielts_umum:$('e_ielts').value.trim()||null,bidang:$('e_bidang').value.trim()||null,
+  cakupan:ln($('e_cakupan').value),syarat:ln($('e_syarat').value),dokumen:ln($('e_dokumen').value),cara_daftar:$('e_cara').value.trim()||null,
+  catatan:$('e_catatan').value.trim()||null,link:safeUrl($('e_link').value.trim())||null,diperbarui:Date.now()});
+ editId=null;toast('Tersimpan.');
+});
+
+function openIelts(b,i){
+ ieFor={id:b.id,i};const x=i>=0?(b.ielts_kampus||[])[i]||{}:{};
+ $('i_kampus').value=x.kampus||'';$('i_overall').value=x.overall||'';$('i_band').value=x.band||'';$('i_catatan').value=x.catatan||'';
+ $('dlgI').returnValue='';$('dlgI').showModal();
+}
+$('dlgI').addEventListener('close',()=>{
+ const f=ieFor;ieFor=null;if($('dlgI').returnValue!=='save'||!f)return;
+ const b=items.find(x=>x.id===f.id);if(!b)return;
+ const e={kampus:$('i_kampus').value.trim(),overall:$('i_overall').value.trim().replace(',','.'),band:$('i_band').value.trim().replace(',','.'),catatan:$('i_catatan').value.trim()};
+ if(!e.kampus&&!e.overall)return;if(!e.kampus)e.kampus='Kampus tanpa nama';
+ const k=[...(b.ielts_kampus||[])];if(f.i>=0)k[f.i]=e;else k.push(e);save({...b,ielts_kampus:k});
+});
+
+// backup
+$('bk').addEventListener('click',()=>{$('bpaste').value='';$('bfile').value='';$('dlgB').showModal()});
+$('bdl').addEventListener('click',()=>{
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));
+ a.download=`backup-beasiswa-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;document.body.appendChild(a);a.click();a.remove();toast('File backup diunduh.');
+});
+$('bcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(items));toast('Data disalin.')}catch{$('bpaste').value=JSON.stringify(items);$('bpaste').select();toast('Salin manual teks di kotak.')}});
+$('bfile').addEventListener('change',async()=>{const f=$('bfile').files[0];if(f)$('bpaste').value=await f.text()});
+$('bimp').addEventListener('click',()=>{
+ let d;try{d=JSON.parse($('bpaste').value)}catch{return toast('Data tidak terbaca. Pastikan formatnya benar.')}
+ if(!Array.isArray(d))d=d&&Array.isArray(d.items)?d.items:[d];
+ let add=0,upd=0;
+ for(const r of d){if(!r||typeof r!=='object'||!r.nama)continue;
+  const b={...r,id:String(r.id||newId())};const i=items.findIndex(x=>x.id===b.id);
+  if(i>=0){items[i]=b;upd++}else{items.push(b);add++}}
+ persist();render();$('dlgB').close();toast(`${add} ditambahkan, ${upd} diperbarui.`);
+});
+
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
